@@ -42,6 +42,14 @@ OntoSight is a lightweight yet powerful Python library designed to bridge the ga
 pip install ontosight
 ```
 
+### Choosing a Port
+
+The server starts on port 8000, or the next free port if that is taken. Set `ONTOSIGHT_PORT` to pin an exact port, for example when forwarding it over SSH:
+
+```bash
+ONTOSIGHT_PORT=8123 python your_script.py
+```
+
 ## 📸 Visualization Modes
 
 ### 1. Standard Knowledge Graphs (`view_graph`)

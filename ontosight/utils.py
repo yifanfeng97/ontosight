@@ -5,6 +5,7 @@ for common data formats like NetworkX graphs.
 """
 
 import logging
+import os
 import threading
 import time
 import socket
@@ -39,11 +40,21 @@ def ensure_server_running(host: str = "127.0.0.1", port: int = 8000) -> None:
 
     Each call starts a new server instance on a fresh port to support
     multiple concurrent visualization windows.
+
+    If the ONTOSIGHT_PORT environment variable is set, exactly that port is used
+    and a RuntimeError is raised when it is taken, since callers who pin a port
+    (e.g. for SSH forwarding) need it not to move.
     """
     global _server_thread, _server_host, _server_port
 
     # Always find a new available port to support multiple concurrent visualizations.
-    actual_port = _find_available_port(host, port)
+    pinned_port = _port_from_env()
+    if pinned_port is None:
+        actual_port = _find_available_port(host, port)
+    elif _is_port_available(host, pinned_port):
+        actual_port = pinned_port
+    else:
+        raise RuntimeError(f"Port {pinned_port} (ONTOSIGHT_PORT) is already in use")
 
     _server_host = host
     _server_port = actual_port
@@ -66,6 +77,16 @@ def ensure_server_running(host: str = "127.0.0.1", port: int = 8000) -> None:
     except Exception as e:
         logger.error(f"Failed to start server: {e}")
         raise
+
+
+def _port_from_env() -> int | None:
+    """Return the port pinned by ONTOSIGHT_PORT, or None if it is unset."""
+    value = os.environ.get("ONTOSIGHT_PORT", "").strip()
+    if not value:
+        return None
+    if not value.isdecimal() or not 1 <= int(value) <= 65535:
+        raise ValueError(f"ONTOSIGHT_PORT must be a port number 1-65535, got {value!r}")
+    return int(value)
 
 
 def _find_available_port(host: str, start_port: int, max_retries: int = 10) -> int:
