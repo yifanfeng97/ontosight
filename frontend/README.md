@@ -122,7 +122,7 @@ const { meta, data, selectedNodes, selectNode } = useVisualization();
 
 ## 🎯 环境变量
 
-复制 `.env.example` 为 `.env` 并根据需要修改：
+`VITE_API_URL` 可选，默认使用页面自身的地址。如需指向其他后端，复制 `.env.example` 为 `.env` 并修改：
 
 ```
 VITE_API_URL=http://localhost:8000

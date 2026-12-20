@@ -42,6 +42,14 @@ OntoSight 是一个轻量且强大的 Python 库，旨在消除静态图谱可�
 pip install ontosight
 ```
 
+### 指定端口
+
+服务默认使用 8000 端口，若被占用则使用下一个空闲端口。设置 `ONTOSIGHT_PORT` 可固定端口，例如通过 SSH 转发时：
+
+```bash
+ONTOSIGHT_PORT=8123 python your_script.py
+```
+
 ## 📸 可视化模式
 
 ### 1. 标准知识图谱 (`view_graph`)

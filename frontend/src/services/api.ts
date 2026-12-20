@@ -21,7 +21,9 @@ import {
   VisualizationData,
 } from "@/types/api";
 
-const API_BASE_URL = (import.meta as any).env.VITE_API_URL || "http://localhost:8000";
+// Default to the page's own origin: the Python server hosts this bundle and may
+// not be on port 8000 (port taken, ONTOSIGHT_PORT, or a forwarded port).
+const API_BASE_URL = (import.meta as any).env.VITE_API_URL || window.location.origin;
 const REQUEST_TIMEOUT = 30000; // 30 seconds
 const RETRY_ATTEMPTS = 3;
 const RETRY_DELAY = 1000; // 1 second
